@@ -1,0 +1,20 @@
+{
+  "name": "dsh-github-controller",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js", "./client": "./lib/client.js" },
+  "engines": { "node": "^22.19.0 || >=24.0.0", "dsh": ">=0.2.1-rc.2 <0.3.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-ui-plugin-manager", "@deepseek-ai/dsh-client-connection"]
+    }
+  },
+  "peerDependencies": { "@deepseek-ai/dsh-tools": "^0.2.2-rc.4" },
+  "devDependencies": { "@deepseek-ai/dsh-tools": "0.2.2-rc.4" },
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: github-controller
+      name: GitHub 控制器
